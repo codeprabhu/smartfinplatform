@@ -22,7 +22,12 @@ public class AuthService {
 
     public String register(RegisterRequest request) {
 
-        System.out.println("Register request received");
+        if (request.getName() == null || request.getName().isEmpty()
+                || request.getEmail() == null || request.getEmail().isEmpty()
+                || request.getPassword() == null || request.getPassword().isEmpty()) {
+
+            return "All fields are required";
+        }
 
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             return "Email already exists";
@@ -33,13 +38,12 @@ public class AuthService {
         user.setName(request.getName());
         user.setEmail(request.getEmail());
 
-        user.setPassword(
-                passwordEncoder.encode(request.getPassword())
-        );
+        String encryptedPassword =
+                passwordEncoder.encode(request.getPassword());
+
+        user.setPassword(encryptedPassword);
 
         userRepository.save(user);
-
-        System.out.println("User saved successfully");
 
         return "User registered successfully";
     }
