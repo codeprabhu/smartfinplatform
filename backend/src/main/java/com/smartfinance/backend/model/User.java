@@ -34,7 +34,7 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    public User() {}
+    public User() {}  // Without this the hibernate breaks
 
     public User(Long id, String name, String email,
                 String password,

@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 public class RegisterRequest {
 
     @NotBlank(message = "Name is required")
-    private String name;
+    private String name;  // Private to restrict the data access - Encapsulation
 
     @Email(message = "Invalid email format")
     @NotBlank(message = "Email is required")
