@@ -26,7 +26,7 @@ class UserRepositoryTest {
 
         User user = new User();
 
-        user.setName("Shrivaths");
+        user.setName("TestUser");
         user.setEmail(email);
         user.setPassword("test123");
 

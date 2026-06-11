@@ -9,7 +9,6 @@ import com.smartfinance.backend.repository.UserRepository;
 import com.smartfinance.backend.security.JwtService;
 import com.smartfinance.backend.dto.LoginRequest;
 import com.smartfinance.backend.dto.LoginResponse;
-import com.smartfinance.backend.security.JwtService;
 
 @Service
 public class AuthService {
