@@ -16,7 +16,7 @@ public class LoginRequest {
     @NotBlank(message = "Password is required")
     private String password;
 
-    private boolean rememberMe = false;
+    private Boolean rememberMe = false;
 
     // Constructors
     public LoginRequest() {}
@@ -34,9 +34,14 @@ public class LoginRequest {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public boolean isRememberMe() { return rememberMe; }
-    public void setRememberMe(boolean rememberMe) { this.rememberMe = rememberMe; }
+    public Boolean getRememberMe() {
+        return rememberMe;
+    }
 
+    public void setRememberMe(Boolean rememberMe) {
+        this.rememberMe = rememberMe;
+    }
+    
     @Override
     public String toString() {
         return "LoginRequest{" +
