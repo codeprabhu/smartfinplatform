@@ -17,13 +17,13 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
+        http  // Start Configuring Security
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/auth/**").permitAll() // Anyone with this URL can access and no login required
+                        .anyRequest().authenticated()  // Anything else other than sign up or login requires authentication
                 );
 
-        return http.build();
+        return http.build();  // Finished creating security rules and spring stores them
     }
 }

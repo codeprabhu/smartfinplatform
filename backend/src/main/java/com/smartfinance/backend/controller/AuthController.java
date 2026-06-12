@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.smartfinance.backend.dto.RegisterRequest;
 import com.smartfinance.backend.service.AuthService;
+import com.smartfinance.backend.dto.LoginRequest;
+import com.smartfinance.backend.dto.LoginResponse;
 
 import jakarta.validation.Valid;
 
@@ -27,6 +29,15 @@ public class AuthController {
 
         return ResponseEntity.ok(
                 authService.register(request)
+        );
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        return ResponseEntity.ok(
+                authService.login(request)
         );
     }
 }
