@@ -5,7 +5,7 @@ import '../../theme.dart';
 import 'signin_page.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -42,8 +42,8 @@ class _LoginPageState extends State<LoginPage> {
   void _goSignUp() => Navigator.push(
     context,
     PageRouteBuilder(
-      pageBuilder: (_, a, __) => const SignInPage(),
-      transitionsBuilder: (_, a, __, child) => SlideTransition(
+      pageBuilder: (_, a, _) => const SignInPage(),
+      transitionsBuilder: (_, a, _, child) => SlideTransition(
         position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
             .animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
         child: child,
@@ -112,8 +112,9 @@ class _LoginPageState extends State<LoginPage> {
                         icon: Icons.mail_outline_rounded,
                       ),
                       validator: (v) {
-                        if (v == null || v.isEmpty)
+                        if (v == null || v.isEmpty) {
                           return 'Please enter your email.';
+                        }
                         final r = RegExp(
                             r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(gmail|outlook|hotmail|rediffmail|icloud|yahoo)\.com$");
                         if (!r.hasMatch(v)) return 'Enter a valid email address.';
@@ -145,10 +146,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       validator: (v) {
-                        if (v == null || v.isEmpty)
+                        if (v == null || v.isEmpty) {
                           return 'Please enter your password.';
-                        if (v.length < 6)
+                        }
+                        if (v.length < 6) {
                           return 'Password must be at least 6 characters.';
+                        }
                         return null;
                       },
                     ),
@@ -181,7 +184,7 @@ class _LoginPageState extends State<LoginPage> {
                           backgroundColor: AppColors.accent,
                           foregroundColor: Colors.white,
                           disabledBackgroundColor:
-                          AppColors.accent.withOpacity(0.55),
+                          AppColors.accent.withValues(alpha: 0.55),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(13.r)),
@@ -244,7 +247,7 @@ InputDecoration _inputDecor({
     labelText: label,
     hintText: hint,
     hintStyle: TextStyle(
-        color: AppColors.muted.withOpacity(0.5), fontSize: 14.sp),
+        color: AppColors.muted.withValues(alpha: 0.5), fontSize: 14.sp),
     labelStyle:
     TextStyle(color: AppColors.muted, fontSize: 13.sp, letterSpacing: 0.3),
     floatingLabelStyle: TextStyle(
@@ -356,8 +359,9 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
                     icon: Icons.mail_outline_rounded,
                   ),
                   validator: (v) {
-                    if (v == null || v.isEmpty)
+                    if (v == null || v.isEmpty) {
                       return 'Please enter your email.';
+                    }
                     if (!v.contains('@')) return 'Enter a valid email.';
                     return null;
                   },
